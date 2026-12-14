@@ -37,6 +37,15 @@ function getRandomType() {
   return TYPES[0];
 }
 
+// === MOSTRAR PUNTUACIÓN FLOTANTE SOBRE LA CHIMENEA ===
+function showFloatingScore(chimney, points, type) {
+  const popup = document.createElement('span');
+  popup.className = `score-popup ${type === 'coal' ? 'negative' : type === 'star' ? 'star' : 'positive'}`;
+  popup.textContent = points > 0 ? `+${points}` : `${points}`;
+  chimney.appendChild(popup);
+  setTimeout(() => popup.remove(), 650);
+}
+
 // === LIMPIAR UNA CHIMENEA ===
 function clearChimney(chimney) {
   if (hideTimers.has(chimney)) {
@@ -64,7 +73,6 @@ function spawnTarget() {
   chimney.dataset.points = type.points;
   chimney.classList.add('active', `type-${type.name}`);
 
-  // En los últimos 10 segundos los objetivos duran menos tiempo visibles
   const speedFactor = timeLeft <= 10 ? 0.78 : 1;
   const visibleTime = Math.round(type.duration * speedFactor);
 
@@ -79,7 +87,6 @@ function spawnTarget() {
 function scheduleNextSpawn() {
   if (!isPlaying) return;
 
-  // En un tablero 6x6 sacamos 1 o 2 objetivos por pulso (más rápido al final)
   const isFever = timeLeft <= 10;
   const burstCount = isFever ? 2 : (Math.random() < 0.45 ? 2 : 1);
 
@@ -105,11 +112,11 @@ chimneys.forEach((chimney) => {
     scoreEl.textContent = score;
 
     clearChimney(chimney);
+    showFloatingScore(chimney, points, type);
 
-    // Feedback visual según lo que hayas tocado
     if (type === 'coal') {
       chimney.classList.remove('shake');
-      void chimney.offsetWidth; // reinicia la animación CSS
+      void chimney.offsetWidth;
       chimney.classList.add('shake');
       statusMsg.textContent = '🪨 ¡Uy, carbón! -15 puntos';
     } else {
@@ -133,6 +140,7 @@ function startGame() {
 
   scoreEl.textContent = score;
   timeEl.textContent = `${timeLeft}s`;
+  timeEl.classList.remove('time-warning');
   boardEl.classList.remove('fever');
   chimneys.forEach(clearChimney);
 
@@ -148,6 +156,7 @@ function startGame() {
 
     if (timeLeft === 10) {
       boardEl.classList.add('fever');
+      timeEl.classList.add('time-warning');
       statusMsg.textContent = '🔥 ¡Últimos 10 segundos! ¡Modo frenético!';
     }
 
@@ -164,6 +173,7 @@ function endGame() {
   clearTimeout(spawnTimer);
   chimneys.forEach(clearChimney);
   boardEl.classList.remove('fever');
+  timeEl.classList.remove('time-warning');
 
   if (score > bestScore) {
     bestScore = score;
