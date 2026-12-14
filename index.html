@@ -6,7 +6,7 @@
   <title>Atrapa los Regalos 🎄 | Juego Navideño CSS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,8 +16,20 @@
     <div class="aurora"></div>
     <div class="moon"></div>
     <div class="hill hill-back"></div>
+    <!-- Siluetas de pinos nevados en CSS puro -->
+    <div class="pines">
+      <div class="pine p1"></div>
+      <div class="pine p2"></div>
+      <div class="pine p3"></div>
+      <div class="pine p4"></div>
+      <div class="pine p5"></div>
+      <div class="pine p6"></div>
+    </div>
     <div class="hill hill-front"></div>
   </div>
+
+  <!-- Destello de viñeta en pantalla al tocar estrella o carbón -->
+  <div class="screen-flash" id="screen-flash" aria-hidden="true"></div>
 
   <!-- Nieve multicapa controlada por @keyframes -->
   <div class="snowflakes" aria-hidden="true">
@@ -35,14 +47,25 @@
   <main class="game-wrapper">
     <header class="game-header">
       <h1>🎅 Atrapa los Regalos 🎄</h1>
-      <p class="subtitle">Caza los regalos que asoman por las chimeneas antes de que el reloj llegue a cero.</p>
+      <p class="subtitle">Caza regalos en las 36 chimeneas, encadena combos y evita el carbón.</p>
     </header>
+
+    <!-- Selector de dificultad -->
+    <div class="difficulty-bar" role="group" aria-label="Selector de dificultad">
+      <button class="diff-btn" type="button" data-diff="easy">❄️ Fácil</button>
+      <button class="diff-btn active" type="button" data-diff="normal">🎄 Normal</button>
+      <button class="diff-btn" type="button" data-diff="chaos">🔥 Caos</button>
+    </div>
 
     <!-- Panel de estadísticas (Flexbox) -->
     <section class="hud" aria-label="Marcador">
       <div class="stat-card">
         <span class="stat-label">Puntos</span>
         <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-card stat-combo" id="combo-card">
+        <span class="stat-label">Combo</span>
+        <span class="stat-value" id="combo">x1</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Tiempo</span>
@@ -54,59 +77,99 @@
       </div>
     </section>
 
+    <!-- Barra de progreso de tiempo luminosa -->
+    <div class="time-bar-container" aria-hidden="true">
+      <div class="time-bar-fill" id="time-bar"></div>
+    </div>
+
     <!-- Tablero 6x6 (CSS Grid) -->
     <section class="board" id="board" aria-label="Tablero de 36 chimeneas">
-      <div class="chimney" data-index="0"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="0"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="1"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="2"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="3"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="4"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="4"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="5"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="6"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="7"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="8"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="8"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="9"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="10"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="11"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="12"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="13"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="14"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="15"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="15"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="16"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="17"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="18"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="19"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="20"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="21"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="22"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="22"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="23"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="24"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="25"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="25"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="26"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="27"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="28"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="29"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="30"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="31"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="32"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="32"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="33"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
       <div class="chimney" data-index="34"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
-      <div class="chimney" data-index="35"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
+      <div class="chimney has-smoke" data-index="35"><button class="target" type="button" aria-label="Objetivo"></button><div class="chimney-top"></div></div>
     </section>
 
     <!-- Controles y mensaje de estado -->
     <section class="controls">
       <button id="start-btn" class="btn-primary" type="button">🎄 Empezar partida</button>
-      <p id="status-msg" class="status-msg" aria-live="polite">Pulsa «Empezar partida» para jugar.</p>
+      <p id="status-msg" class="status-msg" aria-live="polite">Elige dificultad y pulsa «Empezar partida».</p>
     </section>
 
     <!-- Reglas rápidas -->
     <footer class="rules">
       <span><strong>🎁 Regalo:</strong> +10 pts</span>
       <span><strong>🌟 Estrella:</strong> +25 pts</span>
-      <span><strong>🪨 Carbón:</strong> -15 pts</span>
+      <span><strong>🪨 Carbón:</strong> -15 pts (rompe combo)</span>
+      <span><strong>🔥 Racha:</strong> x2 (3+) / x3 (6+)</span>
     </footer>
   </main>
+
+  <!-- Modal final de resultados (Glassmorphism) -->
+  <div class="modal-overlay" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="modal-rank" hidden>
+    <div class="modal-card">
+      <div class="modal-badge" id="modal-record-badge" hidden>🏆 ¡NUEVO RÉCORD!</div>
+      <div class="modal-icon" id="modal-icon">🎅</div>
+      <h2 id="modal-rank">Maestro Juguetero</h2>
+      <p class="modal-subtitle" id="modal-subtitle">¡Gran trabajo repartiendo regalos!</p>
+
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span class="modal-stat-label">Puntos</span>
+          <strong id="modal-score">0</strong>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">Atrapados</span>
+          <strong id="modal-hits">0</strong>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">Racha máx.</span>
+          <strong id="modal-streak">0</strong>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">Nivel</span>
+          <strong id="modal-diff">Normal</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-restart-btn" class="btn-primary" type="button">🔄 Jugar otra vez</button>
+        <button id="modal-close-btn" class="btn-secondary" type="button">Ver tablero</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
