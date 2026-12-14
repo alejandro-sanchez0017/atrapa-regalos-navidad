@@ -1,51 +1,51 @@
 # 🎅 Atrapa los Regalos 🎄
 
-Juego web de temática navideña diseñado con **CSS puro** como protagonista (escenario invernal con aurora boreal, nieve multicapa, luces parpadeantes y chimeneas nevadas en un tablero 6×6) y JavaScript mínimo para la lógica de puntuación y temporizador.
+Juego web de temática navideña diseñado con **CSS puro** como protagonista (escenario invernal con aurora boreal, pinos nevados, nieve multicapa, luces parpadeantes, humo animado y chimeneas en un tablero 6×6) y JavaScript mínimo para la lógica de puntuación, combos, dificultades y temporizador.
 
 ---
 
 ## 🚀 Cómo ejecutarlo
 
-No requiere instalación ni dependencias externas:
+No requiere instalación ni librerías externas:
 
 1. Clona este repositorio o descárgalo en formato ZIP:
    ```bash
    git clone [https://github.com/alejandro-sanchez0017/atrapa-regalos-navidad.git](https://github.com/alejandro-sanchez0017/atrapa-regalos-navidad.git)
 
-🎮 Cómo se juega
-Tienes 30 segundos para conseguir la mayor puntuación posible haciendo clic sobre los objetos que asoman por las 36 chimeneas del tablero:
+   🎮 Cómo se juega
+Elige un nivel de dificultad (❄️ Fácil, 🎄 Normal o 🔥 Caos) y pulsa «Empezar partida». Tienes 30 segundos para lograr la mayor puntuación haciendo clic en los objetos que asoman por las 36 chimeneas:
 
 🎁 Regalo: suma +10 puntos.
 
-🌟 Estrella dorada: suma +25 puntos (aparece menos tiempo y brilla).
+🌟 Estrella dorada: suma +25 puntos, aparece durante menos tiempo y activa un destello dorado.
 
-🪨 Carbón: resta -15 puntos y hace temblar la chimenea.
+🪨 Carbón: resta -15 puntos, sacude la chimenea y reinicia tu combo.
 
-Reglas adicionales
-En los últimos 10 segundos se activa el modo frenético: el borde del tablero parpadea, el reloj avisa en rojo y los objetos aparecen más rápido.
+Mecánicas especiales
+Sistema de combos: encadena aciertos sin tocar carbón para multiplicar los puntos obtenidos (🔥 x2 a partir de 3 aciertos seguidos y ⚡ x3 desde 6 aciertos).
 
-La puntuación nunca baja de 0 y tu récord personal se guarda automáticamente en el navegador (localStorage).
+Modo frenético: en los últimos 10 segundos, la barra de tiempo pasa a rojo, el reloj late, el borde del tablero brilla y los objetivos aparecen más rápido.
 
-Al finalizar la partida, puedes volver a empezar pulsando «Jugar de nuevo».
+Resultados y récord: al terminar se abre un resumen con tu rango navideño (Aprendiz de Elfo, Elfo Experto, Maestro Juguetero o Leyenda de la Navidad), aciertos totales y racha máxima. El récord personal se guarda automáticamente en el navegador (localStorage).
 
 🎨 Aspectos técnicos destacados (CSS)
-Maquetación: CSS Grid para el tablero de 6×6 chimeneas y Flexbox para el marcador, controles y pie de reglas, con adaptación responsive para móvil y tablet.
+Maquetación: CSS Grid para el tablero 6×6 y la cuadrícula del modal; Flexbox para el marcador, selector de dificultad, controles y pie de reglas, con diseño responsive para móvil y tablet.
 
-Animaciones @keyframes: estrellas parpadeantes (twinkle), aurora boreal (auroraMove), caída de nieve (snowFall), guirnalda de luces (lightBlink), brillo de estrella (goldPulse), sacudida del carbón (chimneyShake), borde frenético (feverBorder), puntuación flotante (floatUp) y alerta del temporizador (timePulse).
+Escenario y efectos en CSS puro: fondo multicapa con estrellas, aurora boreal, luna con halo, colinas, pinos creados con clip-path, tarjetas estilo glassmorphism y chimeneas con textura de ladrillo, nieve y humo.
 
-Transiciones: aparición suave de los objetivos desde las chimeneas, efectos hover en botones, tarjetas y chimeneas.
+Animaciones @keyframes: twinkle, auroraMove, snowFall, lightBlink, smokeRise, goldPulse, chimneyShake, feverBorder, sparkBurst (explosión radial de chispas), floatUp, timePulse, statPop, shimmer, vignetteFlash, fadeIn y modalPop.
 
-Accesibilidad: soporte para prefers-reduced-motion y etiquetas aria-label / aria-live.
+Transiciones y accesibilidad: transiciones fluidas en objetivos, botones, barra de progreso y tarjetas; soporte para prefers-reduced-motion, tabular-nums, touch-action: manipulation y cierre del modal con la tecla Esc.
 
 Uso de IA
 Durante el desarrollo de esta práctica se ha utilizado Gemini como asistente paso a paso para:
 
-Planificar la estructura del proyecto y organizar los commits siguiendo el formato convencional (feat:, style:, fix:, docs:).
+Organizar el desarrollo por fases y estructurar los commits siguiendo el formato convencional (feat:, style:, fix:, docs:).
 
-Diseñar el escenario navideño, las chimeneas en CSS puro y las animaciones @keyframes (aurora boreal, nieve, luces y efectos de juego).
+Diseñar la estética navideña, las chimeneas, los pinos, el humo, el modal glassmorphism y las animaciones @keyframes en CSS puro.
 
-Implementar la lógica mínima en JavaScript para el tablero 6×6, el temporizador, el modo frenético y el guardado de récord.
+Implementar la lógica en JavaScript para el tablero 6×6, las dificultades, el sistema de combos, las partículas, el temporizador y el guardado del récord.
 
-Resolver dudas puntuales sobre comandos de Git y la vinculación del repositorio con GitHub.
+Resolver dudas sobre comandos de Git y la conexión del repositorio con GitHub.
 
-Todo el código generado ha sido revisado, probado en el navegador y ajustado según las preferencias de diseño (como la ampliación del tablero a 6×6 y la mejora visual del fondo).
+Todo el código ha sido revisado, probado en el navegador y ajustado según los requisitos de la práctica y las preferencias de diseño del proyecto.
