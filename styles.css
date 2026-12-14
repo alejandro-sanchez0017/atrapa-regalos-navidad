@@ -1,18 +1,19 @@
-/* === VARIABLES DE COLOR NAVIDEÑAS === */
+/* === VARIABLES DE TEMA NAVIDEÑO === */
 :root {
-  --bg-night-top: #071324;
-  --bg-night-bottom: #122b45;
-  --panel-bg: rgba(15, 32, 54, 0.78);
-  --panel-border: rgba(255, 255, 255, 0.16);
-  --red-christmas: #d62828;
-  --red-dark: #9e1b1b;
-  --green-pine: #1b6b43;
-  --gold: #f4c430;
+  --sky-top: #040b18;
+  --sky-mid: #0c2140;
+  --sky-bottom: #183d66;
+  --glass-bg: rgba(9, 23, 44, 0.72);
+  --glass-border: rgba(255, 224, 130, 0.32);
+  --red-main: #e63946;
+  --red-dark: #9b1b26;
+  --green-main: #2ecc71;
+  --gold: #ffd166;
+  --ice: #bfe6ff;
   --snow: #f8fbff;
-  --text-main: #f3f7fc;
-  --text-muted: #b8cbe0;
-  --brick-main: #8f2d24;
-  --brick-dark: #631b15;
+  --text-muted: #c6d9ee;
+  --brick-main: #9d2f24;
+  --brick-dark: #681b14;
 }
 
 * {
@@ -23,34 +24,140 @@
 
 body {
   min-height: 100vh;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  color: var(--text-main);
-  background: radial-gradient(circle at top, #1b3f66 0%, var(--bg-night-bottom) 45%, var(--bg-night-top) 100%);
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--snow);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 2.5rem 1rem 1.5rem;
+  padding: 2.6rem 1rem 1.8rem;
   overflow-x: hidden;
   position: relative;
 }
 
-/* === CONTENEDORES DECORATIVOS (se animan en el Paso 3) === */
+/* =====================================================
+   ESCENARIO DE FONDO (ESTRELLAS, AURORA, LUNA, COLINAS)
+   ===================================================== */
+.sky-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Estrellas parpadeantes con gradientes */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 26% 10%, #ffe8a3, transparent),
+    radial-gradient(2px 2px at 42% 24%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 12%, #bfe6ff, transparent),
+    radial-gradient(2.5px 2.5px at 73% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 14%, #ffe8a3, transparent),
+    radial-gradient(2px 2px at 19% 38%, #bfe6ff, transparent),
+    radial-gradient(1.5px 1.5px at 66% 35%, #fff, transparent),
+    radial-gradient(2px 2px at 91% 32%, #fff, transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+/* Aurora boreal animada */
+.aurora {
+  position: absolute;
+  top: -15%;
+  left: -20%;
+  width: 140%;
+  height: 55%;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(46, 204, 113, 0.34), transparent 60%),
+    radial-gradient(ellipse at 65% 40%, rgba(56, 189, 248, 0.32), transparent 55%),
+    radial-gradient(ellipse at 80% 60%, rgba(168, 85, 247, 0.22), transparent 50%);
+  filter: blur(42px);
+  transform-origin: center;
+  animation: auroraMove 14s ease-in-out infinite alternate;
+}
+
+/* Luna llena brillante */
+.moon {
+  position: absolute;
+  top: 52px;
+  right: 7%;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffef2 0%, #fcebb6 65%, #e6c677 100%);
+  box-shadow:
+    0 0 35px rgba(255, 240, 179, 0.7),
+    0 0 85px rgba(191, 230, 255, 0.35);
+}
+
+/* Colinas nevadas en la parte inferior */
+.hill {
+  position: absolute;
+  bottom: -110px;
+  border-radius: 50%;
+}
+
+.hill-back {
+  left: -15%;
+  width: 80%;
+  height: 240px;
+  background: linear-gradient(180deg, #b9d7f2 0%, #6f98c4 100%);
+  opacity: 0.45;
+}
+
+.hill-front {
+  right: -18%;
+  width: 85%;
+  height: 220px;
+  background: linear-gradient(180deg, #eef6ff 0%, #a9cae8 100%);
+  opacity: 0.55;
+}
+
+/* =====================================================
+   NIEVE MULTICAPA (@keyframes snowFall)
+   ===================================================== */
 .snowflakes {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
   overflow: hidden;
 }
 
 .snowflakes span {
   position: absolute;
-  top: -10%;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.2rem;
+  top: -12%;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 0 8px rgba(191, 230, 255, 0.8);
   user-select: none;
+  animation: snowFall linear infinite;
 }
 
+.snowflakes span:nth-child(1)  { left: 4%;  font-size: 1rem;   animation-duration: 9s;  animation-delay: 0s; }
+.snowflakes span:nth-child(2)  { left: 10%; font-size: 1.4rem; animation-duration: 13s; animation-delay: -3s; }
+.snowflakes span:nth-child(3)  { left: 16%; font-size: 0.9rem; animation-duration: 8s;  animation-delay: -5s; }
+.snowflakes span:nth-child(4)  { left: 22%; font-size: 1.6rem; animation-duration: 15s; animation-delay: -2s; }
+.snowflakes span:nth-child(5)  { left: 28%; font-size: 1.1rem; animation-duration: 10s; animation-delay: -7s; }
+.snowflakes span:nth-child(6)  { left: 34%; font-size: 1.3rem; animation-duration: 12s; animation-delay: -1s; }
+.snowflakes span:nth-child(7)  { left: 40%; font-size: 0.85rem;animation-duration: 7.5s;animation-delay: -4s; }
+.snowflakes span:nth-child(8)  { left: 47%; font-size: 1.5rem; animation-duration: 14s; animation-delay: -6s; }
+.snowflakes span:nth-child(9)  { left: 53%; font-size: 1rem;   animation-duration: 9.5s;animation-delay: -2s; }
+.snowflakes span:nth-child(10) { left: 59%; font-size: 1.3rem; animation-duration: 11s; animation-delay: -8s; }
+.snowflakes span:nth-child(11) { left: 65%; font-size: 1.7rem; animation-duration: 16s; animation-delay: -3s; }
+.snowflakes span:nth-child(12) { left: 71%; font-size: 0.95rem;animation-duration: 8.5s;animation-delay: -5s; }
+.snowflakes span:nth-child(13) { left: 77%; font-size: 1.2rem; animation-duration: 12s; animation-delay: -1s; }
+.snowflakes span:nth-child(14) { left: 82%; font-size: 1.5rem; animation-duration: 13.5s;animation-delay: -7s; }
+.snowflakes span:nth-child(15) { left: 87%; font-size: 1rem;   animation-duration: 9s;  animation-delay: -4s; }
+.snowflakes span:nth-child(16) { left: 92%; font-size: 1.4rem; animation-duration: 11.5s;animation-delay: -6s; }
+.snowflakes span:nth-child(17) { left: 96%; font-size: 0.9rem; animation-duration: 8s;  animation-delay: -2s; }
+.snowflakes span:nth-child(18) { left: 49%; font-size: 1.2rem; animation-duration: 10.5s;animation-delay: -9s; }
+
+/* =====================================================
+   GUIRNALDA DE LUCES NAVIDEÑAS (@keyframes lightBlink)
+   ===================================================== */
 .lights {
   position: fixed;
   top: 0;
@@ -59,46 +166,91 @@ body {
   display: flex;
   justify-content: space-around;
   list-style: none;
-  padding: 0 1rem;
-  border-top: 3px solid #1b3d2f;
+  padding: 0 1.2rem;
+  border-top: 4px solid #163327;
   pointer-events: none;
   z-index: 10;
 }
 
 .lights li {
-  width: 12px;
-  height: 22px;
+  position: relative;
+  width: 13px;
+  height: 24px;
   border-radius: 50% 50% 45% 45%;
-  margin-top: -2px;
-  background: var(--gold);
-  box-shadow: 0 4px 14px var(--gold);
+  margin-top: 3px;
+  animation: lightBlink 1.8s ease-in-out infinite alternate;
 }
 
-.lights li:nth-child(3n + 1) {
-  background: #ff4d4d;
-  box-shadow: 0 4px 14px #ff4d4d;
+/* Casquillo oscuro de cada bombilla */
+.lights li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 2px;
+  width: 9px;
+  height: 6px;
+  background: #1c2d27;
+  border-radius: 2px;
 }
 
-.lights li:nth-child(3n + 2) {
+.lights li:nth-child(4n + 1) {
+  background: #ff4d5a;
+  box-shadow: 0 4px 18px 2px #ff4d5a;
+  animation-delay: 0s;
+}
+.lights li:nth-child(4n + 2) {
+  background: #ffd166;
+  box-shadow: 0 4px 18px 2px #ffd166;
+  animation-delay: 0.45s;
+}
+.lights li:nth-child(4n + 3) {
   background: #2ecc71;
-  box-shadow: 0 4px 14px #2ecc71;
+  box-shadow: 0 4px 18px 2px #2ecc71;
+  animation-delay: 0.9s;
+}
+.lights li:nth-child(4n + 4) {
+  background: #38bdf8;
+  box-shadow: 0 4px 18px 2px #38bdf8;
+  animation-delay: 1.35s;
 }
 
-/* === TARJETA PRINCIPAL DEL JUEGO === */
+/* =====================================================
+   TARJETA PRINCIPAL (GLASSMORPHISM HELADO)
+   ===================================================== */
 .game-wrapper {
   position: relative;
-  z-index: 1;
+  z-index: 5;
   width: 100%;
-  max-width: 780px;
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
-  border-radius: 22px;
-  padding: 1.6rem 1.8rem;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  max-width: 820px;
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  border-radius: 26px;
+  padding: 1.5rem 1.8rem;
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.1rem;
+}
+
+/* Borde festivo superior tipo bastón de caramelo */
+.game-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e63946 0 10px,
+    #ffffff 10px 20px,
+    #1b8a5a 20px 30px
+  );
+  opacity: 0.9;
 }
 
 .game-header {
@@ -106,19 +258,24 @@ body {
 }
 
 .game-header h1 {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
   color: var(--snow);
-  text-shadow: 0 2px 12px rgba(244, 196, 48, 0.35);
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  text-shadow:
+    0 3px 14px rgba(255, 209, 102, 0.55),
+    0 0 28px rgba(230, 57, 70, 0.45);
 }
 
 .subtitle {
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
 
-/* === MARCADOR (FLEXBOX) === */
+/* =====================================================
+   MARCADOR (FLEXBOX)
+   ===================================================== */
 .hud {
   display: flex;
   justify-content: center;
@@ -128,132 +285,203 @@ body {
 
 .stat-card {
   flex: 1 1 130px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 0.65rem 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 0.6rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 209, 102, 0.5);
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-muted);
+  letter-spacing: 1.2px;
+  color: var(--ice);
 }
 
 .stat-value {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   font-weight: 800;
   color: var(--gold);
-  margin-top: 0.15rem;
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
 }
 
-/* === TABLERO 6x6 (CSS GRID) === */
+/* =====================================================
+   TABLERO 6x6 (CSS GRID)
+   ===================================================== */
 .board {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.75rem;
-  padding: 1rem;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(8, 20, 38, 0.85), rgba(16, 42, 68, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 0.65rem;
+  padding: 0.95rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 65%),
+    linear-gradient(180deg, rgba(4, 13, 28, 0.88), rgba(11, 30, 54, 0.92));
+  border: 1px solid rgba(191, 230, 255, 0.2);
+  box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* === CHIMENEAS CON CSS PURO === */
+/* Modo frenético en los últimos 10 segundos */
+.board.fever {
+  border-color: var(--red-main);
+  animation: feverBorder 0.7s ease-in-out infinite alternate;
+}
+
+/* =====================================================
+   CHIMENEAS Y EFECTOS DE OBJETIVOS
+   ===================================================== */
 .chimney {
   position: relative;
-  height: 92px;
+  height: 84px;
   border-radius: 12px;
-  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), rgba(4, 12, 24, 0.65));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 50% 25%, rgba(191, 230, 255, 0.1), rgba(3, 9, 20, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.09);
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-/* Cuerpo de ladrillo de la chimenea */
+.chimney:hover {
+  border-color: rgba(255, 209, 102, 0.4);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.2);
+}
+
+/* Resplandor interior cuando hay un objetivo activo */
+.chimney.active {
+  box-shadow: inset 0 0 18px rgba(255, 209, 102, 0.28);
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+.chimney.active.type-star {
+  box-shadow: inset 0 0 22px rgba(255, 209, 102, 0.6), 0 0 16px rgba(255, 209, 102, 0.4);
+}
+
+.chimney.active.type-coal {
+  box-shadow: inset 0 0 20px rgba(230, 57, 70, 0.45);
+  border-color: rgba(230, 57, 70, 0.55);
+}
+
+/* Sacudida al tocar carbón */
+.chimney.shake {
+  animation: chimneyShake 0.35s ease;
+}
+
+/* Destello verde al acertar un regalo */
+.chimney.hit {
+  box-shadow: 0 0 22px rgba(46, 204, 113, 0.85), inset 0 0 18px rgba(46, 204, 113, 0.6);
+  border-color: var(--green-main);
+}
+
+/* Ladrillos de la chimenea */
 .chimney-top {
   position: relative;
   z-index: 2;
   width: 82%;
-  height: 38px;
+  height: 34px;
   border-radius: 6px 6px 2px 2px;
   background-color: var(--brick-main);
   background-image:
-    linear-gradient(335deg, var(--brick-dark) 12px, transparent 12px),
-    linear-gradient(155deg, var(--brick-dark) 12px, transparent 12px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 1px, transparent 1px);
-  background-size: 24px 16px;
-  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.35);
+    linear-gradient(335deg, var(--brick-dark) 11px, transparent 11px),
+    linear-gradient(155deg, var(--brick-dark) 11px, transparent 11px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 15px;
+  box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* Borde de nieve sobre la chimenea */
+/* Capa de nieve abombada sobre la chimenea */
 .chimney-top::before {
   content: "";
   position: absolute;
   top: -7px;
-  left: -6%;
-  width: 112%;
+  left: -7%;
+  width: 114%;
   height: 13px;
-  background: linear-gradient(180deg, #ffffff 0%, #dce9f9 100%);
-  border-radius: 8px 8px 10px 10px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(180deg, #ffffff 0%, #d4e8fb 100%);
+  border-radius: 9px 9px 12px 12px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38);
 }
 
-/* Objetivo (Regalo / Estrella / Carbón) que asoma desde la chimenea */
+/* Objetivo (Regalo / Estrella / Carbón) */
 .target {
   position: absolute;
-  bottom: 10px;
+  bottom: 8px;
   left: 50%;
-  transform: translate(-50%, 100%);
+  transform: translate(-50%, 100%) scale(0.7);
   z-index: 1;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border: none;
   background: transparent;
-  font-size: 2.3rem;
+  font-size: 2.2rem;
   line-height: 1;
   cursor: pointer;
   user-select: none;
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, filter 0.2s ease;
 }
 
 .chimney.active .target {
-  transform: translate(-50%, -30px);
+  transform: translate(-50%, -28px) scale(1);
   opacity: 1;
   pointer-events: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
 }
 
-/* === CONTROLES Y BOTÓN === */
+.chimney.active .target:hover {
+  transform: translate(-50%, -32px) scale(1.15);
+}
+
+/* Brillo especial de la estrella dorada */
+.chimney.active.type-star .target {
+  animation: goldPulse 0.7s ease-in-out infinite alternate;
+}
+
+/* =====================================================
+   BOTÓN PRINCIPAL Y CONTROLES
+   ===================================================== */
 .controls {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--red-christmas), var(--red-dark));
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--red-main), var(--red-dark));
   color: var(--snow);
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 209, 102, 0.65);
   border-radius: 999px;
-  padding: 0.75rem 2rem;
-  font-size: 1.05rem;
-  font-weight: 700;
+  padding: 0.75rem 2.2rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(214, 40, 40, 0.4);
+  box-shadow:
+    0 8px 22px rgba(230, 57, 70, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 12px 24px rgba(214, 40, 40, 0.55);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(230, 57, 70, 0.65), 0 0 16px rgba(255, 209, 102, 0.45);
   filter: brightness(1.08);
 }
 
@@ -261,25 +489,139 @@ body {
   transform: translateY(1px) scale(0.98);
 }
 
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .status-msg {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  min-height: 1.3em;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ice);
+  min-height: 1.4em;
   text-align: center;
 }
 
-/* === PIE CON REGLAS === */
+/* =====================================================
+   REGLAS EN EL PIE
+   ===================================================== */
 .rules {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.4rem;
   flex-wrap: wrap;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
 .rules strong {
   color: var(--snow);
+}
+
+/* =====================================================
+   ANIMACIONES @KEYFRAMES
+   ===================================================== */
+@keyframes twinkle {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+@keyframes auroraMove {
+  0%   { transform: translateX(-4%) translateY(0) rotate(-3deg) scale(1); }
+  50%  { transform: translateX(4%) translateY(6%) rotate(2deg) scale(1.06); }
+  100% { transform: translateX(-2%) translateY(-4%) rotate(-1deg) scale(1.02); }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(50vh) translateX(22px) rotate(180deg);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(112vh) translateX(-18px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lightBlink {
+  0% {
+    opacity: 0.45;
+    filter: brightness(0.75);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes goldPulse {
+  0% {
+    filter: drop-shadow(0 0 6px #ffd166);
+    transform: translate(-50%, -28px) scale(1);
+  }
+  100% {
+    filter: drop-shadow(0 0 18px #fff1a8);
+    transform: translate(-50%, -33px) scale(1.16);
+  }
+}
+
+@keyframes chimneyShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes feverBorder {
+  0% {
+    box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(230, 57, 70, 0.4);
+  }
+  100% {
+    box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 209, 102, 0.8);
+  }
+}
+
+/* =====================================================
+   ADAPTACIÓN RESPONSIVE (MÓVIL Y TABLET)
+   ===================================================== */
+@media (max-width: 680px) {
+  .game-wrapper {
+    padding: 1.1rem 0.9rem;
+  }
+
+  .board {
+    gap: 0.4rem;
+    padding: 0.55rem;
+  }
+
+  .chimney {
+    height: 64px;
+  }
+
+  .chimney-top {
+    height: 25px;
+  }
+
+  .target {
+    font-size: 1.65rem;
+    width: 38px;
+    height: 38px;
+  }
+
+  .chimney.active .target {
+    transform: translate(-50%, -20px) scale(1);
+  }
 }

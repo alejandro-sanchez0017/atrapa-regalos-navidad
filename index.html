@@ -4,25 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atrapa los Regalos 🎄 | Juego Navideño CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Nieve decorativa controlada por CSS -->
+  <!-- Escenario invernal de fondo (CSS puro) -->
+  <div class="sky-scene" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="aurora"></div>
+    <div class="moon"></div>
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+  </div>
+
+  <!-- Nieve multicapa controlada por @keyframes -->
   <div class="snowflakes" aria-hidden="true">
-    <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span>
-    <span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span>
+    <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span>
+    <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span>
+    <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span>
   </div>
 
   <!-- Guirnalda de luces navideñas -->
   <ul class="lights" aria-hidden="true">
-    <li></li><li></li><li></li><li></li><li></li>
-    <li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li>
   </ul>
 
   <main class="game-wrapper">
     <header class="game-header">
-      <h1>🎅 Atrapa los Regalos</h1>
-      <p class="subtitle">Haz clic en los regalos que salen de las chimeneas antes de que se acabe el tiempo.</p>
+      <h1>🎅 Atrapa los Regalos 🎄</h1>
+      <p class="subtitle">Caza los regalos que asoman por las chimeneas antes de que el reloj llegue a cero.</p>
     </header>
 
     <!-- Panel de estadísticas (Flexbox) -->
