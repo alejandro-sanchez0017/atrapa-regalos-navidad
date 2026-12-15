@@ -10,13 +10,52 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Escenario invernal de fondo (CSS puro) -->
+  <!-- Escenario invernal cinematográfico (CSS puro) -->
   <div class="sky-scene" aria-hidden="true">
     <div class="stars"></div>
-    <div class="aurora"></div>
+    <div class="stars-bright"></div>
+
+    <!-- Aurora boreal de doble cortina -->
+    <div class="aurora-curtain c1"></div>
+    <div class="aurora-curtain c2"></div>
+
+    <!-- Estrellas fugaces -->
+    <div class="shooting-stars">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Luna llena con halo -->
     <div class="moon"></div>
+
+    <!-- Trineo de Papá Noel volando con estela mágica -->
+    <div class="santa-flyby">
+      <span class="sleigh-trail"></span>
+      <span class="sleigh-team">🦌🦌🛷🎅</span>
+    </div>
+
+    <!-- Montañas nevadas de fondo -->
+    <div class="mountains">
+      <div class="mountain m1"></div>
+      <div class="mountain m2"></div>
+      <div class="mountain m3"></div>
+    </div>
+
+    <!-- Pueblo navideño con ventanas iluminadas -->
+    <div class="village">
+      <div class="house h1"></div>
+      <div class="house h2"></div>
+      <div class="house h3"></div>
+      <div class="house h4"></div>
+      <div class="house h5"></div>
+    </div>
+
+    <!-- Colinas nevadas -->
     <div class="hill hill-back"></div>
-    <!-- Siluetas de pinos nevados en CSS puro -->
+    <div class="hill hill-front"></div>
+
+    <!-- Pinos nevados grandes en ambos laterales -->
     <div class="pines">
       <div class="pine p1"></div>
       <div class="pine p2"></div>
@@ -24,18 +63,23 @@
       <div class="pine p4"></div>
       <div class="pine p5"></div>
       <div class="pine p6"></div>
+      <div class="pine p7"></div>
+      <div class="pine p8"></div>
     </div>
-    <div class="hill hill-front"></div>
   </div>
 
-  <!-- Destello de viñeta en pantalla al tocar estrella o carbón -->
+  <!-- Destello de viñeta en pantalla -->
   <div class="screen-flash" id="screen-flash" aria-hidden="true"></div>
 
-  <!-- Nieve multicapa controlada por @keyframes -->
+  <!-- Nieve multicapa + partículas bokeh -->
   <div class="snowflakes" aria-hidden="true">
     <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span>
     <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span>
     <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span>
+    <span class="bokeh"></span><span class="bokeh"></span><span class="bokeh"></span>
+    <span class="bokeh"></span><span class="bokeh"></span><span class="bokeh"></span>
+    <span class="bokeh"></span><span class="bokeh"></span><span class="bokeh"></span>
+    <span class="bokeh"></span><span class="bokeh"></span><span class="bokeh"></span>
   </div>
 
   <!-- Guirnalda de luces navideñas -->
@@ -45,8 +89,11 @@
   </ul>
 
   <main class="game-wrapper">
+    <!-- Personaje reactivo de Papá Noel -->
+    <div class="santa-mascot" id="santa-mascot" aria-hidden="true">🎅</div>
+
     <header class="game-header">
-      <h1>🎅 Atrapa los Regalos 🎄</h1>
+      <h1>Atrapa los Regalos 🎄</h1>
       <p class="subtitle">Caza regalos en las 36 chimeneas, encadena combos y evita el carbón.</p>
     </header>
 

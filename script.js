@@ -9,6 +9,7 @@ const boardEl = document.getElementById('board');
 const startBtn = document.getElementById('start-btn');
 const statusMsg = document.getElementById('status-msg');
 const screenFlashEl = document.getElementById('screen-flash');
+const mascotEl = document.getElementById('santa-mascot');
 const diffBtns = Array.from(document.querySelectorAll('.diff-btn'));
 const chimneys = Array.from(document.querySelectorAll('.chimney'));
 
@@ -68,6 +69,7 @@ let bestScore = Number(localStorage.getItem('christmasBestScore')) || 0;
 let isPlaying = false;
 let countdownTimer = null;
 let spawnTimer = null;
+let mascotResetTimer = null;
 const hideTimers = new Map();
 
 bestScoreEl.textContent = bestScore;
@@ -82,7 +84,21 @@ diffBtns.forEach((btn) => {
   });
 });
 
-// === EFECTOS VISUALES ===
+// === EFECTOS VISUALES Y PERSONAJE ===
+function setMascotState(state, emoji) {
+  if (!mascotEl) return;
+  clearTimeout(mascotResetTimer);
+  mascotEl.classList.remove('cheer', 'shock');
+  void mascotEl.offsetWidth;
+  mascotEl.textContent = emoji;
+  mascotEl.classList.add(state);
+
+  mascotResetTimer = setTimeout(() => {
+    mascotEl.classList.remove('cheer', 'shock');
+    mascotEl.textContent = '🎅';
+  }, 550);
+}
+
 function popElement(el) {
   el.classList.remove('pop');
   void el.offsetWidth;
@@ -131,10 +147,10 @@ function updateComboUI() {
   comboCardEl.classList.remove('combo-x2', 'combo-x3');
 
   if (mult === 3) {
-    comboEl.textContent = `⚡ x3`;
+    comboEl.textContent = '⚡ x3';
     comboCardEl.classList.add('combo-x3');
   } else if (mult === 2) {
-    comboEl.textContent = `🔥 x2`;
+    comboEl.textContent = '🔥 x2';
     comboCardEl.classList.add('combo-x2');
   } else {
     comboEl.textContent = 'x1';
@@ -250,6 +266,7 @@ chimneys.forEach((chimney) => {
       scoreEl.textContent = score;
       updateComboUI();
       popElement(scoreEl);
+      setMascotState('shock', '😵');
 
       showFloatingScore(chimney, basePoints, 'coal', 1);
       triggerScreenFlash('coal');
@@ -273,6 +290,7 @@ chimneys.forEach((chimney) => {
     scoreEl.textContent = score;
     updateComboUI();
     popElement(scoreEl);
+    setMascotState('cheer', type === 'star' || multiplier >= 2 ? '🥳' : '🎅');
 
     showFloatingScore(chimney, earned, type, multiplier);
     spawnSparks(chimney, type === 'star' ? '#ffd166' : '#4ade80');
@@ -336,7 +354,6 @@ function startGame() {
   timeEl.textContent = `${timeLeft}s`;
   updateComboUI();
 
-  // Reiniciar barra sin retraso visual
   timeBarEl.style.transition = 'none';
   updateTimeBar();
   void timeBarEl.offsetWidth;
